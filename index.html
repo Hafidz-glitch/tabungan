@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description"
+        content="Tabungan - Aplikasi manajemen keuangan pintar dengan AI untuk konsistensi menabung">
+    <meta name="keywords" content="tabungan, keuangan, menabung, AI, budget planner">
+    <meta name="author" content="Tabungan App">
+    <title>Tabungan - Smart Savings Manager</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@700&display=swap&display=swap"
+        rel="stylesheet">
+
+    <!-- Performance hints -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <!-- Chart.js defer -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        /* Disable text selection */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Allow text selection only on input fields */
+        input,
+        textarea,
+        [contenteditable="true"] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        /* Disable touch callout on iOS (long-press menu) */
+        * {
+            -webkit-touch-callout: none;
+        }
+
+        /* Disable text size adjust on orientation change */
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-circle">
+                    <i data-lucide="wallet" class="logo-icon"></i>
+                </div>
+                <h1 class="loading-title">Tabungan</h1>
+                <p class="loading-subtitle">Smart Savings Manager</p>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-circle small">
+                        <i data-lucide="wallet" class="logo-icon"></i>
+                    </div>
+                    <span class="logo-text">Tabungan</span>
+                </div>
+                <button id="sidebar-close" class="sidebar-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Main</span>
+                    <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#transactions" class="nav-item" data-page="transactions">
+                        <i data-lucide="arrow-left-right"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="#recurring" class="nav-item" data-page="recurring">
+                        <i data-lucide="repeat"></i>
+                        <span>Transaksi Rutin</span>
+                    </a>
+                    <a href="#trend" class="nav-item" data-page="trend">
+                        <i data-lucide="bar-chart-2"></i>
+                        <span>Tren Keuangan</span>
+                    </a>
+                    <a href="#budget" class="nav-item" data-page="budget">
+                        <i data-lucide="pie-chart"></i>
+                        <span>Budget Planner</span>
+                    </a>
+                    <a href="#targets" class="nav-item" data-page="targets">
+                        <i data-lucide="target"></i>
+                        <span>Target Tabungan</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">AI Features</span>
+                    <a href="#ai-assistant" class="nav-item" data-page="ai-assistant">
+                        <i data-lucide="bot"></i>
+                        <span>AI Assistant</span>
+                        <span class="nav-badge">AI</span>
+                    </a>
+                    <a href="#ai-analysis" class="nav-item" data-page="ai-analysis">
+                        <i data-lucide="brain"></i>
+                        <span>Analisis AI</span>
+                    </a>
+                    <a href="#ai-score" class="nav-item" data-page="ai-score">
+                        <i data-lucide="zap"></i>
+                        <span>AI Score</span>
+                    </a>
+                    <a href="#ai-challenge" class="nav-item" data-page="ai-challenge">
+                        <i data-lucide="trophy"></i>
+                        <span>AI Challenge</span>
+                    </a>
+                    <a href="#ai-tips" class="nav-item" data-page="ai-tips">
+                        <i data-lucide="lightbulb"></i>
+                        <span>AI Tips</span>
+                    </a>
+                    <a href="#ai-motivator" class="nav-item" data-page="ai-motivator">
+                        <i data-lucide="heart"></i>
+                        <span>AI Motivator</span>
+                    </a>
+                    <a href="#ai-warning" class="nav-item" data-page="ai-warning">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>AI Warning</span>
+                    </a>
+                    <a href="#ai-prediction" class="nav-item" data-page="ai-prediction">
+                        <i data-lucide="trending-up"></i>
+                        <span>Prediksi Saldo</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">Tools</span>
+                    <a href="#wishlist" class="nav-item" data-page="wishlist">
+                        <i data-lucide="heart"></i>
+                        <span>Wishlist</span>
+                    </a>
+                    <a href="#daily-mission" class="nav-item" data-page="daily-mission">
+                        <i data-lucide="calendar-check"></i>
+                        <span>Daily Mission</span>
+                    </a>
+                    <a href="#achievements" class="nav-item" data-page="achievements">
+                        <i data-lucide="award"></i>
+                        <span>Achievement</span>
+                    </a>
+                    <a href="#calendar" class="nav-item" data-page="calendar">
+                        <i data-lucide="calendar"></i>
+                        <span>Kalender</span>
+                    </a>
+                    <a href="#leak-detector" class="nav-item" data-page="leak-detector">
+                        <i data-lucide="search"></i>
+                        <span>Deteksi Kebocoran</span>
+                    </a>
+                    <a href="#reports" class="nav-item" data-page="reports">
+                        <i data-lucide="file-text"></i>
+                        <span>Laporan AI</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">System</span>
+                    <a href="#export" class="nav-item" data-page="export">
+                        <i data-lucide="download"></i>
+                        <span>Export</span>
+                    </a>
+                    <a href="#settings" class="nav-item" data-page="settings">
+                        <i data-lucide="settings"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile" id="user-profile">
+                    <div class="user-avatar">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">User</span>
+                        <span class="user-level" id="user-level">Level 1</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button id="menu-toggle" class="menu-toggle">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="mobile-logo">
+                <i data-lucide="wallet"></i>
+                <span>Tabungan</span>
+            </div>
+            <button id="theme-toggle-mobile" class="theme-toggle">
+                <i data-lucide="moon"></i>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <h1 id="page-title" class="page-title">Dashboard</h1>
+                    <p id="page-subtitle" class="page-subtitle">Selamat datang kembali!</p>
+                </div>
+                <div class="top-bar-right">
+                    <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <button id="notification-btn" class="notification-btn" title="Notifikasi">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notification-badge" style="display: none;">0</span>
+                    </button>
+                    <button id="quick-add" class="btn btn-primary" title="Tambah Transaksi">
+                        <i data-lucide="plus"></i>
+                        <span class="btn-text">Tambah</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Container -->
+            <div id="page-container" class="page-container">
+                <!-- Pages will be rendered here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="modal-container" style="display: none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">Modal Title</h2>
+                <button id="modal-close" class="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Modal content -->
+            </div>
+            <div id="modal-footer" class="modal-footer">
+                <!-- Modal actions -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Disable zoom gestures -->
+    <script>
+        // Block pinch-to-zoom
+        document.addEventListener('touchmove', function (e) {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+
+        // Block double-tap zoom
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+        }, { passive: false });
+
+        // Block Ctrl+Scroll zoom (desktop browser)
+        document.addEventListener('wheel', function (e) {
+            if (e.ctrlKey) e.preventDefault();
+        }, { passive: false });
+
+        // Block Ctrl+Plus / Ctrl+Minus / Ctrl+0 keyboard zoom
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '0' || e.key === '=' )) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+    <!-- Scripts -->
+    <script src="js/utils.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/ai.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>
